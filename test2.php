@@ -174,6 +174,33 @@ $motoresCarros = [
     ]
 ];
 
+$Onibus = [
+    'Escolares' => [
+        'titulo' => 'Ônibus Escolares',
+        'carros' => [
+            ['nome' => 'Marcopolo Paradiso 1800', 'ano' => '2022', 'valor' => 'R$ 650.000', 'hp' => 320, 'cv' => 325],
+            ['nome' => 'Caio Apache VIP', 'ano' => '2021', 'valor' => 'R$ 620.000', 'hp' => 310, 'cv' => 315],
+            ['nome' => 'Mercedes-Benz OF 1721', 'ano' => '2023', 'valor' => 'R$ 700.000', 'hp' => 330, 'cv' => 335]
+        ]
+    ],
+    'DoisAndares' => [
+        'titulo' => 'Ônibus de Dois Andares',
+        'carros' => [
+            ['nome' => 'Marcopolo Viajante 2 Andares', 'ano' => '2020', 'valor' => 'R$ 1.200.000', 'hp' => 420, 'cv' => 425],
+            ['nome' => 'Busscar Urbanuss 2 Andares', 'ano' => '2021', 'valor' => 'R$ 1.350.000', 'hp' => 440, 'cv' => 445],
+            ['nome' => 'Caio Millenium 2 Andares', 'ano' => '2022', 'valor' => 'R$ 1.450.000', 'hp' => 460, 'cv' => 465]
+        ]
+    ],
+    'Viagens' => [
+        'titulo' => 'Ônibus de Viagem',
+        'carros' => [
+            ['nome' => 'Scania K124', 'ano' => '2019', 'valor' => 'R$ 900.000', 'hp' => 360, 'cv' => 365],
+            ['nome' => 'Volvo B12R', 'ano' => '2020', 'valor' => 'R$ 950.000', 'hp' => 380, 'cv' => 385],
+            ['nome' => 'Mercedes-Benz O500', 'ano' => '2021', 'valor' => 'R$ 1.000.000', 'hp' => 400, 'cv' => 405]
+        ]
+    ]
+];
+
 $selecionada = $_GET['categoria'] ?? 'todos';
 $motorSelecionado = $_GET['motor'] ?? 'diesel';
 
@@ -500,6 +527,21 @@ function exibirMotores($motor) {
         <?php
         if ($selecionada === 'Caminhões') {
             exibirCategoria($Caminhões['Caminhões']);
+        }
+        ?>
+    </section>
+
+    <section class="bloco bloco-onibus">
+        <h2>Ônibus</h2>
+        <div class="menu">
+            <a class="btn <?= $selecionada === 'Escolares' ? 'active' : '' ?>" href="test2.php?categoria=Escolares">Escolares</a>
+            <a class="btn <?= $selecionada === 'DoisAndares' ? 'active' : '' ?>" href="test2.php?categoria=DoisAndares">Dois Andares</a>
+            <a class="btn <?= $selecionada === 'Viagens' ? 'active' : '' ?>" href="test2.php?categoria=Viagens">Viagens</a>
+        </div>
+
+        <?php
+        if ($selecionada === 'Escolares' || $selecionada === 'DoisAndares' || $selecionada === 'Viagens') {
+            exibirCategoria($Onibus[$selecionada]);
         }
         ?>
     </section>
